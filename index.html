@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ภรณ์ณพัชรินทร์ แก้วมุลี - Frontend Developer Portfolio</title>
+
+    <!-- Google Fonts - Kanit -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      * {
+        font-family: "Kanit", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+
+      /* Typing cursor animation */
+      @keyframes blink {
+        0%,
+        50% {
+          opacity: 1;
+        }
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      .cursor {
+        animation: blink 1s infinite;
+      }
+
+      /* Fade in animation */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+
+      /* Glow effect for buttons */
+      .btn-glow {
+        box-shadow: 0 4px 14px rgba(236, 72, 153, 0.25);
+        transition: all 0.3s ease;
+      }
+
+      .btn-glow:hover {
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 8px 24px rgba(236, 72, 153, 0.35);
+      }
+
+      .btn-glow-purple {
+        box-shadow: 0 4px 14px rgba(192, 132, 252, 0.25);
+      }
+
+      .btn-glow-purple:hover {
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 8px 24px rgba(192, 132, 252, 0.35);
+      }
+
+      /* Card hover effects */
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(236, 72, 153, 0.2);
+      }
+
+      /* Scroll animations */
+      .scroll-fade {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+
+      .scroll-fade.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Profile image glow */
+      .profile-glow {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right, #f9a8d4, #d8b4fe);
+        border-radius: 9999px;
+        filter: blur(40px);
+        opacity: 0.5;
+        z-index: -1;
+      }
+
+      /* Smooth scroll */
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body class="bg-gradient-to-b from-pink-50 via-white to-purple-50">
+    <!-- Hero Section -->
+    <section
+      id="hero"
+      class="min-h-screen flex items-center justify-center px-6 py-20"
+    >
+      <div class="max-w-4xl mx-auto text-center fade-in">
+        <!-- Profile Image -->
+        <div class="mb-8 flex justify-center">
+          <div class="relative">
+            <div class="profile-glow"></div>
+            <img
+              src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&h=400&fit=crop"
+              alt="Profile"
+              class="relative w-40 h-40 rounded-full object-cover border-4 border-white shadow-xl"
+            />
+          </div>
+        </div>
+
+        <!-- Name with typing effect -->
+        <h1
+          id="typed-name"
+          class="mb-4"
+          style="font-size: 3.5rem; font-weight: 600; line-height: 1.2"
+        >
+          <span id="name-text"></span
+          ><span
+            class="cursor inline-block w-1 h-12 bg-pink-400 ml-1"
+            style="vertical-align: middle"
+          ></span>
+        </h1>
+
+        <!-- Target Role -->
+        <div class="mb-8">
+          <span
+            class="inline-block px-6 py-2 bg-gradient-to-r from-pink-200 to-purple-200 rounded-full text-purple-700"
+            style="font-size: 1.5rem; font-weight: 500"
+          >
+            💻 Frontend Developer
+          </span>
+        </div>
+
+        <!-- Professional Summary -->
+        <p
+          class="mb-12 max-w-3xl mx-auto text-gray-700"
+          style="font-size: 1.125rem; line-height: 1.8"
+        >
+          มืออาชีพด้าน Frontend Development
+          มีทักษะโดดเด่นในการแก้ปัญหาที่ซับซ้อนและเพิ่มประสิทธิภาพการทำงานของเว็บไซต์ให้โหลดเร็วขึ้น
+          เคยผ่านโปรเจกต์ขนาดใหญ่และพร้อมนำพาทีมพัฒนาให้ส่งมอบซอฟต์แวร์ที่มีคุณภาพสูงภายในเวลาที่กำหนด
+        </p>
+
+        <!-- CTA Links -->
+        <div class="flex flex-wrap gap-4 justify-center">
+          <a
+            href="https://github.com/winepnp-code"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2 px-6 py-3 bg-pink-200 text-pink-700 rounded-full btn-glow"
+            style="font-weight: 500"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+              />
+              <path d="M9 18c-4.51 2-5-2-7-2" />
+            </svg>
+            GitHub
+          </a>
+
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2 px-6 py-3 bg-purple-200 text-purple-700 rounded-full btn-glow-purple"
+            style="font-weight: 500"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+              />
+              <rect width="4" height="12" x="2" y="9" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+            LinkedIn
+          </a>
+
+          <a
+            href="mailto:wine.pnprinz99@gmail.com"
+            class="flex items-center gap-2 px-6 py-3 bg-pink-100 text-pink-600 rounded-full btn-glow border-2 border-pink-200"
+            style="font-weight: 500"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            Contact
+          </a>
+
+          <a
+            href="#"
+            class="flex items-center gap-2 px-6 py-3 bg-purple-100 text-purple-600 rounded-full btn-glow-purple border-2 border-purple-200"
+            style="font-weight: 500"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </svg>
+            Resume
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section
+      id="skills"
+      class="py-24 px-6 bg-gradient-to-b from-pink-50 to-purple-50"
+    >
+      <div class="max-w-6xl mx-auto">
+        <h2
+          class="text-center mb-16 scroll-fade"
+          style="font-size: 2.5rem; font-weight: 600; color: #1f2937"
+        >
+          Technical Skills
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Frontend -->
+          <div
+            class="bg-white rounded-2xl p-6 border border-pink-100 card-hover scroll-fade"
+          >
+            <h3
+              class="mb-4 text-purple-700"
+              style="font-size: 1.25rem; font-weight: 600"
+            >
+              Frontend
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >React.js</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >Tailwind CSS</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >Axios</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >HTML5</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >CSS3</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >JavaScript</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >TypeScript</span
+              >
+            </div>
+          </div>
+
+          <!-- Backend -->
+          <div
+            class="bg-white rounded-2xl p-6 border border-pink-100 card-hover scroll-fade"
+          >
+            <h3
+              class="mb-4 text-purple-700"
+              style="font-size: 1.25rem; font-weight: 600"
+            >
+              Backend
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >Node.js</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >Express.js</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >Firebase</span
+              >
+            </div>
+          </div>
+
+          <!-- Database -->
+          <div
+            class="bg-white rounded-2xl p-6 border border-pink-100 card-hover scroll-fade"
+          >
+            <h3
+              class="mb-4 text-purple-700"
+              style="font-size: 1.25rem; font-weight: 600"
+            >
+              Database
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >MongoDB</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >PostgreSQL</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >Firebase Firestore</span
+              >
+            </div>
+          </div>
+
+          <!-- Payment & Auth -->
+          <div
+            class="bg-white rounded-2xl p-6 border border-pink-100 card-hover scroll-fade"
+          >
+            <h3
+              class="mb-4 text-purple-700"
+              style="font-size: 1.25rem; font-weight: 600"
+            >
+              Payment & Auth
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >PromptPay API</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >Omise</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >Stripe</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >JWT</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >Firebase Auth</span
+              >
+            </div>
+          </div>
+
+          <!-- Tools & Others -->
+          <div
+            class="bg-white rounded-2xl p-6 border border-pink-100 card-hover scroll-fade"
+          >
+            <h3
+              class="mb-4 text-purple-700"
+              style="font-size: 1.25rem; font-weight: 600"
+            >
+              Tools & Others
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >Git</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >GitHub</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >WebSocket</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >Line Notify</span
+              >
+              <span
+                class="px-3 py-1.5 bg-gradient-to-r from-pink-100 to-purple-100 text-gray-700 rounded-full"
+                style="font-size: 0.875rem"
+                >JMeter</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 bg-white">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 scroll-fade">
+          <h2
+            style="font-size: 2.5rem; font-weight: 600; color: #1f2937"
+            class="mb-4"
+          >
+            Featured Projects
+          </h2>
+          <p class="text-gray-600" style="font-size: 1.125rem">
+            Showcasing practical solutions and real-world impact
+          </p>
+        </div>
+
+        <!-- Main Project Card -->
+        <div
+          class="bg-gradient-to-br from-pink-50 via-purple-50 to-pink-50 rounded-3xl p-8 md:p-12 border-2 border-pink-200 card-hover scroll-fade"
+        >
+          <!-- Project Header -->
+          <div class="mb-8">
+            <div class="flex items-start justify-between mb-4">
+              <div>
+                <h3
+                  style="font-size: 2rem; font-weight: 600; color: #1f2937"
+                  class="mb-2"
+                >
+                  Foxifier Game Top-Up Center
+                </h3>
+                <p
+                  class="text-purple-600"
+                  style="font-size: 1rem; font-weight: 500"
+                >
+                  ระบบเติมไอเทมและเหรียญในเกม
+                </p>
+              </div>
+            </div>
+
+            <p
+              class="text-gray-700 mb-6"
+              style="font-size: 1.125rem; line-height: 1.8"
+            >
+              พัฒนาเว็บแอปพลิเคชันสำหรับให้ผู้เล่นเกม Foxifier สามารถเติมเหรียญ
+              (Coins) ซื้อไอเทมพิเศษ (Power-ups) และปลดล็อคสกินฟ็อกซ์ใหม่ๆ
+              ผ่านระบบชำระเงินออนไลน์
+              มีระบบจัดการประวัติการเติมและโปรโมชันลดราคา
+            </p>
+
+            <!-- Role Badge -->
+            <div
+              class="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full border border-purple-200"
+            >
+              <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+              <span
+                class="text-purple-700"
+                style="font-size: 0.875rem; font-weight: 500"
+              >
+                Solo Full-stack Developer
+              </span>
+            </div>
+          </div>
+
+          <!-- Tech Stack -->
+          <div class="mb-8">
+            <h4
+              class="mb-4 text-gray-800"
+              style="font-size: 1.125rem; font-weight: 600"
+            >
+              🛠️ Tech Stack
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-white rounded-xl p-4 border border-pink-100">
+                <p
+                  class="text-pink-600 mb-2"
+                  style="font-size: 0.875rem; font-weight: 600"
+                >
+                  Frontend
+                </p>
+                <p class="text-gray-700" style="font-size: 0.875rem">
+                  React.js, Tailwind CSS, Axios
+                </p>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-pink-100">
+                <p
+                  class="text-pink-600 mb-2"
+                  style="font-size: 0.875rem; font-weight: 600"
+                >
+                  Backend
+                </p>
+                <p class="text-gray-700" style="font-size: 0.875rem">
+                  Node.js, Express.js, Firebase
+                </p>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-pink-100">
+                <p
+                  class="text-pink-600 mb-2"
+                  style="font-size: 0.875rem; font-weight: 600"
+                >
+                  Database
+                </p>
+                <p class="text-gray-700" style="font-size: 0.875rem">
+                  MongoDB, PostgreSQL, Firebase Firestore
+                </p>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-pink-100">
+                <p
+                  class="text-pink-600 mb-2"
+                  style="font-size: 0.875rem; font-weight: 600"
+                >
+                  Payment & Auth
+                </p>
+                <p class="text-gray-700" style="font-size: 0.875rem">
+                  PromptPay API, Omise, Stripe, JWT, Firebase Auth
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Problems Solved -->
+          <div class="mb-8">
+            <h4
+              class="mb-4 text-gray-800"
+              style="font-size: 1.125rem; font-weight: 600"
+            >
+              💡 Problems Solved
+            </h4>
+            <div class="space-y-4">
+              <div class="bg-white rounded-xl p-5 border border-pink-100">
+                <div class="flex items-start gap-3">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#ec4899"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-1 flex-shrink-0"
+                  >
+                    <path
+                      d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+                    />
+                  </svg>
+                  <div>
+                    <p class="text-gray-800 mb-2" style="font-weight: 600">
+                      Security & Fraud Prevention
+                    </p>
+                    <p
+                      class="text-gray-600"
+                      style="font-size: 0.875rem; line-height: 1.6"
+                    >
+                      ใช้ JWT ในการยืนยันตัวตนผู้ใช้ และตรวจสอบ Transaction ID
+                      ทุกรายการกับ API ของธนาคารก่อนอัปเดตเหรียญในเกม
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl p-5 border border-pink-100">
+                <div class="flex items-start gap-3">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#a855f7"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-1 flex-shrink-0"
+                  >
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                  </svg>
+                  <div>
+                    <p class="text-gray-800 mb-2" style="font-weight: 600">
+                      Duplicate Request Prevention
+                    </p>
+                    <p
+                      class="text-gray-600"
+                      style="font-size: 0.875rem; line-height: 1.6"
+                    >
+                      เพิ่ม Loading State และ Disable ปุ่มระหว่างดำเนินการ
+                      พร้อมระบบตรวจสอบสถานะรายการซ้ำ
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl p-5 border border-pink-100">
+                <div class="flex items-start gap-3">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#ec4899"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-1 flex-shrink-0"
+                  >
+                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                  </svg>
+                  <div>
+                    <p class="text-gray-800 mb-2" style="font-weight: 600">
+                      Real-time Updates
+                    </p>
+                    <p
+                      class="text-gray-600"
+                      style="font-size: 0.875rem; line-height: 1.6"
+                    >
+                      ใช้ WebSocket
+                      เพื่อแจ้งเตือนผู้เล่นทันทีเมื่อเติมเงินสำเร็จ
+                      โดยไม่ต้องรีเฟรชหน้าเกม
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Results & Impact -->
+          <div class="mb-8">
+            <h4
+              class="mb-4 text-gray-800"
+              style="font-size: 1.125rem; font-weight: 600"
+            >
+              📊 Results & Impact
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div
+                class="bg-gradient-to-br from-pink-100 to-pink-50 rounded-xl p-5 border border-pink-200"
+              >
+                <div class="flex items-start gap-3">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#db2777"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-1 flex-shrink-0"
+                  >
+                    <path
+                      d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
+                    />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <div>
+                    <p
+                      class="text-pink-800"
+                      style="font-size: 1.5rem; font-weight: 700"
+                    >
+                      100
+                    </p>
+                    <p class="text-pink-700" style="font-size: 0.875rem">
+                      Concurrent users supported
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="bg-gradient-to-br from-purple-100 to-purple-50 rounded-xl p-5 border border-purple-200"
+              >
+                <div class="flex items-start gap-3">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#9333ea"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-1 flex-shrink-0"
+                  >
+                    <path
+                      d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
+                    />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <div>
+                    <p
+                      class="text-purple-800"
+                      style="font-size: 1.5rem; font-weight: 700"
+                    >
+                      3-5 sec
+                    </p>
+                    <p class="text-purple-700" style="font-size: 0.875rem">
+                      Average transaction time
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="bg-gradient-to-br from-pink-100 to-pink-50 rounded-xl p-5 border border-pink-200"
+              >
+                <div class="flex items-start gap-3">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#db2777"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-1 flex-shrink-0"
+                  >
+                    <path
+                      d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
+                    />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <div>
+                    <p
+                      class="text-pink-800"
+                      style="font-size: 1.5rem; font-weight: 700"
+                    >
+                      4.8/5
+                    </p>
+                    <p class="text-pink-700" style="font-size: 0.875rem">
+                      User satisfaction score
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="bg-gradient-to-br from-purple-100 to-purple-50 rounded-xl p-5 border border-purple-200"
+              >
+                <div class="flex items-start gap-3">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#9333ea"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="mt-1 flex-shrink-0"
+                  >
+                    <path
+                      d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
+                    />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <div>
+                    <p
+                      class="text-purple-800"
+                      style="font-size: 1.5rem; font-weight: 700"
+                    >
+                      Line Notify
+                    </p>
+                    <p class="text-purple-700" style="font-size: 0.875rem">
+                      Real-time notifications
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Links -->
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 px-6 py-3 bg-pink-200 text-pink-700 rounded-full btn-glow"
+              style="font-weight: 500"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              </svg>
+              View Code
+            </a>
+
+            <a
+              href="https://demo-link.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 px-6 py-3 bg-purple-200 text-purple-700 rounded-full btn-glow-purple"
+              style="font-weight: 500"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" x2="21" y1="14" y2="3" />
+              </svg>
+              Live Demo
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section
+      id="education"
+      class="py-24 px-6 bg-gradient-to-b from-purple-50 to-pink-50"
+    >
+      <div class="max-w-6xl mx-auto">
+        <h2
+          class="text-center mb-16 scroll-fade"
+          style="font-size: 2.5rem; font-weight: 600; color: #1f2937"
+        >
+          Education
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <!-- Bachelor's Degree -->
+          <div
+            class="bg-white rounded-2xl p-8 border-2 border-pink-200 card-hover scroll-fade"
+          >
+            <div class="flex items-start gap-4 mb-4">
+              <div
+                class="p-3 bg-gradient-to-br from-pink-100 to-pink-200 rounded-full"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#db2777"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
+                  />
+                  <path d="M22 10v6" />
+                  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+                </svg>
+              </div>
+              <div class="flex-1">
+                <h3
+                  class="text-gray-800 mb-1"
+                  style="font-size: 1.25rem; font-weight: 600"
+                >
+                  ปริญญาตรี
+                </h3>
+                <p
+                  class="text-purple-600 mb-2"
+                  style="font-size: 1rem; font-weight: 500"
+                >
+                  มหาวิทยาลัยสวนดุสิต
+                </p>
+                <p class="text-gray-600" style="font-size: 0.875rem">
+                  บริหารธุรกิจ
+                </p>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-pink-100">
+              <span
+                class="inline-block px-3 py-1 bg-pink-100 text-pink-700 rounded-full"
+                style="font-size: 0.875rem; font-weight: 500"
+              >
+                จบการศึกษา 2560
+              </span>
+            </div>
+          </div>
+
+          <!-- Master's Degree -->
+          <div
+            class="bg-white rounded-2xl p-8 border-2 border-purple-200 card-hover scroll-fade"
+          >
+            <div class="flex items-start gap-4 mb-4">
+              <div
+                class="p-3 bg-gradient-to-br from-purple-100 to-purple-200 rounded-full"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#9333ea"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"
+                  />
+                  <path d="M22 10v6" />
+                  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+                </svg>
+              </div>
+              <div class="flex-1">
+                <h3
+                  class="text-gray-800 mb-1"
+                  style="font-size: 1.25rem; font-weight: 600"
+                >
+                  ปริญญาโท
+                </h3>
+                <p
+                  class="text-purple-600 mb-2"
+                  style="font-size: 1rem; font-weight: 500"
+                >
+                  มหาวิทยาลัยกรุงเทพธนบุรี
+                </p>
+                <p class="text-gray-600" style="font-size: 0.875rem">
+                  บริหารธุรกิจ
+                </p>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-purple-100">
+              <span
+                class="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full"
+                style="font-size: 0.875rem; font-weight: 500"
+              >
+                จบการศึกษา 2560
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bootcamp -->
+        <div
+          class="mt-8 max-w-4xl mx-auto bg-gradient-to-r from-pink-100 via-purple-100 to-pink-100 rounded-2xl p-8 border-2 border-pink-200 card-hover scroll-fade"
+        >
+          <div class="flex items-center gap-4 justify-center">
+            <div class="p-3 bg-white rounded-full">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#9333ea"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"
+                />
+                <circle cx="12" cy="8" r="6" />
+              </svg>
+            </div>
+            <div class="text-center">
+              <h3
+                class="text-gray-800 mb-1"
+                style="font-size: 1.5rem; font-weight: 600"
+              >
+                Frontend Development Bootcamp
+              </h3>
+              <p
+                class="text-purple-700"
+                style="font-size: 1.125rem; font-weight: 500"
+              >
+                DevNest
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-white">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16 scroll-fade">
+          <h2
+            style="font-size: 2.5rem; font-weight: 600; color: #1f2937"
+            class="mb-4"
+          >
+            Let's Connect
+          </h2>
+          <p class="text-gray-600" style="font-size: 1.125rem">
+            I'm always open to discussing new opportunities and projects
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Email -->
+          <a
+            href="mailto:wine.pnprinz99@gmail.com"
+            class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-8 border-2 border-pink-200 text-center card-hover scroll-fade block"
+          >
+            <div class="flex justify-center mb-4">
+              <div class="p-4 bg-white rounded-full">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#db2777"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </div>
+            </div>
+            <h3
+              class="text-gray-800 mb-2"
+              style="font-size: 1.125rem; font-weight: 600"
+            >
+              Email
+            </h3>
+            <p
+              class="text-pink-700 break-all"
+              style="font-size: 0.875rem; font-weight: 500"
+            >
+              wine.pnprinz99@gmail.com
+            </p>
+          </a>
+
+          <!-- Phone -->
+          <a
+            href="tel:0942364635"
+            class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 border-2 border-purple-200 text-center card-hover scroll-fade block"
+          >
+            <div class="flex justify-center mb-4">
+              <div class="p-4 bg-white rounded-full">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#9333ea"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+              </div>
+            </div>
+            <h3
+              class="text-gray-800 mb-2"
+              style="font-size: 1.125rem; font-weight: 600"
+            >
+              Phone
+            </h3>
+            <p
+              class="text-purple-700"
+              style="font-size: 0.875rem; font-weight: 500"
+            >
+              094-236-4635
+            </p>
+          </a>
+
+          <!-- GitHub -->
+          <a
+            href="https://github.com/winepnp-code"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-8 border-2 border-pink-200 text-center card-hover scroll-fade block"
+          >
+            <div class="flex justify-center mb-4">
+              <div class="p-4 bg-white rounded-full">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#db2777"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                  />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+              </div>
+            </div>
+            <h3
+              class="text-gray-800 mb-2"
+              style="font-size: 1.125rem; font-weight: 600"
+            >
+              GitHub
+            </h3>
+            <p
+              class="text-pink-700"
+              style="font-size: 0.875rem; font-weight: 500"
+            >
+              @winepnp-code
+            </p>
+          </a>
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-16 text-center scroll-fade">
+          <a
+            href="mailto:wine.pnprinz99@gmail.com"
+            class="inline-block px-10 py-4 bg-gradient-to-r from-pink-200 to-purple-200 text-purple-700 rounded-full btn-glow"
+            style="font-size: 1.125rem; font-weight: 600"
+          >
+            💌 Get In Touch
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="py-8 px-6 bg-gradient-to-r from-pink-50 to-purple-50 border-t border-pink-100"
+    >
+      <div class="max-w-6xl mx-auto text-center">
+        <p class="text-gray-600" style="font-size: 0.875rem">
+          © 2026 ภรณ์ณพัชรินทร์ แก้วมุลี • Frontend Developer
+        </p>
+        <p class="text-gray-500 mt-2" style="font-size: 0.75rem">
+          Built with React, Tailwind CSS & Motion
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Typing effect for name
+      const fullName = "ภรณ์ณพัชรินทร์ แก้วมุลี";
+      const nameElement = document.getElementById("name-text");
+      let currentIndex = 0;
+
+      function typeWriter() {
+        if (currentIndex <= fullName.length) {
+          nameElement.textContent = fullName.slice(0, currentIndex);
+          currentIndex++;
+          setTimeout(typeWriter, 100);
+        }
+      }
+
+      // Start typing effect on page load
+      window.addEventListener("load", () => {
+        setTimeout(typeWriter, 500);
+      });
+
+      // Scroll fade-in effect
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -100px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      // Observe all elements with scroll-fade class
+      document.addEventListener("DOMContentLoaded", () => {
+        const scrollElements = document.querySelectorAll(".scroll-fade");
+        scrollElements.forEach((el) => observer.observe(el));
+      });
+    </script>
+  </body>
+</html>
